@@ -1,0 +1,68 @@
+---
+title: The analisation of the datadet about Böögg burning duration.
+author: Student C
+format: docx
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+
+# Load packages
+library(tidyverse)
+```
+
+## Introduction
+
+- What is the dataset **about**?
+
+This is the dataset about the time it takes for the snowman (Böögg) to burn down and explode at the Sechseläuten spring festival in Zurich, Switzerland, and the weather data in each year.
+- Where does the dataset **come from**?
+
+This comes from TidyTuesday project.
+
+- What **question(s)** will you answer by analyzing the dataset?
+
+Does the traditional Swiss myth hold true?
+IS there the difference between the past and the current.
+
+## Data visualization
+
+- Please generate **at least two graphs** that show relationships between variables in the data
+
+ggplot(data = sechselaeuten, aes(x = duration, y = tre200mx)) +
+  geom_point(color = "blue", alpha = 0.7) + 
+  geom_smooth(method = "lm", color = "red", se = FALSE) + 
+  labs(
+    title = "Does a shorter burning duration predict a hotter summer?",
+    x = "Böögg burning duration (minutes)",
+    y = "Summer maximum temperature (°C)"
+  ) +
+  theme_minimal()
+
+
+ggplot(data = sechselaeuten, aes(x = year, y = duration)) +
+  geom_line(color = "darkgreen") + 
+  geom_point(color = "darkgreen") + 
+  labs(
+    title = "Historical trend of Böögg burning duration",
+    x = "Year",
+    y = "Burning duration (minutes)"
+  ) +
+  theme_minimal()
+
+## Discussion\
+
+- What is the **message** in your data visualization?
+
+The first graph visualizes the relationship between the Böögg's burning time and the actual summer maximum temperature to test a traditional Swiss myth. The second graph shows how the burning duration has fluctuated historically over the past century.
+
+- What **insights** can the dataset provide (in other words, **what conclusions** can you draw from the data)?
+
+First, the data shows that the traditional myth is false. If a shorter burning time predicted a hotter summer, the red trend line in the scatter plot would show a negative correlation (slight downward slope). However, the line goes slightly upward, and the points are widely scattered. Therefore, the Böögg is not a reliable predictor of summer weather.
+Second, the historical line graph reveals that the burning duration fluctuates significantly from year to year. This suggests that the burning time is likely influenced by immediate daily conditions, such as the wind or how the Böögg was built that year, rather than any long-term climate trends.
+
+## References
+
+- List any references that you cite here. You may use any reference style, as long as you are consistent.
